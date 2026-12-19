@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlite-wal-lab"
+version = "0.1.0"
+description = "单机 SQLite WAL 并发陷阱复现与修复实验室：6 个 BROKEN vs FIXED 并发实验 + 真实 PRAGMA 矩阵基准测试"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "苏炜炜" }]
+keywords = ["sqlite", "wal", "concurrency", "transaction", "benchmark", "stdlib"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+]
+dependencies = []
+
+[project.scripts]
+wallab = "wallab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wallab*"]
